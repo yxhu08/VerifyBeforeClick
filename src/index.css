@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --vbc-bg: #080a0f;
+    --vbc-surface: #101827;
+    --vbc-cyan: #39c6e8;
+    --vbc-blue: #2875c7;
+    --vbc-crimson: #8d2635;
+    --vbc-white: #f2f4f7;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #080a0f;
+    color: #f2f4f7;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* Subtle cyber grid background */
+.cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(57, 198, 232, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(57, 198, 232, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Glassmorphism surfaces */
+.glass-panel {
+  background: linear-gradient(155deg, rgba(16, 24, 39, 0.84) 0%, rgba(8, 10, 15, 0.9) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(57, 198, 232, 0.16);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(242, 244, 247, 0.06);
+}
+
+.glass-card {
+  background: linear-gradient(160deg, rgba(16, 24, 39, 0.72) 0%, rgba(16, 24, 39, 0.42) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(242, 244, 247, 0.08);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.glass-card:hover {
+  border-color: rgba(57, 198, 232, 0.28);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.48),
+    0 0 24px rgba(57, 198, 232, 0.08);
+}
+
+/* Holographic animations */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 36s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spinReverse 26s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 5s ease-in-out infinite;
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 3.4s ease-in-out infinite;
+}
+
+/* Accessible focus ring */
+*:focus-visible {
+  outline: 2px solid #39c6e8;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .animate-spin-reverse,
+  .animate-pulse-glow,
+  .animate-scan-sweep {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

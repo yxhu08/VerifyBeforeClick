@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+httpx
+python-dotenv
+supabase
+python-dotenv
+python-multipart
+pillow
+pytesseract
