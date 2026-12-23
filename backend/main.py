@@ -480,24 +480,35 @@ async def scan_image(file: UploadFile = File(...)):
             detail="Image size must not exceed 5 MB."
         )
 
+    temp_path: str | None = None
+    suffix_map = {
+        "image/jpeg": ".jpg",
+        "image/png": ".png",
+        "image/webp": ".webp",
+    }
+
     try:
         with tempfile.NamedTemporaryFile(
-            suffix=".png",
+            suffix=suffix_map.get(file.content_type, ".png"),
             delete=False
         ) as temp_file:
             temp_file.write(image_data)
             temp_path = temp_file.name
 
+        # Validate that the uploaded file is a real, readable image
         try:
-            # Validate that the uploaded file is a real image
             with Image.open(temp_path) as image:
                 image.verify()
+            with Image.open(temp_path) as image:
+                image.load()
+        except (UnidentifiedImageError, OSError, SyntaxError, ValueError):
+            raise HTTPException(
+                status_code=400,
+                detail="The uploaded file is not a valid image."
+            )
 
-            # Extract text using the existing OCR engine
-            extracted_text = extract_text(temp_path)
-
-        finally:
-            Path(temp_path).unlink(missing_ok=True)
+        # Extract text using the existing OCR engine
+        extracted_text = extract_text(temp_path)
 
         return {
             "status": "success",
@@ -510,11 +521,8 @@ async def scan_image(file: UploadFile = File(...)):
             )
         }
 
-    except (UnidentifiedImageError, OSError):
-        raise HTTPException(
-            status_code=400,
-            detail="The uploaded file is not a valid image."
-        )
+    except HTTPException:
+        raise
 
     except Exception as error:
         print("IMAGE OCR ERROR:", repr(error))
@@ -524,6 +532,8 @@ async def scan_image(file: UploadFile = File(...)):
         )
 
     finally:
+        if temp_path:
+            Path(temp_path).unlink(missing_ok=True)
         await file.close()
 @app.post("/api/scan/message")
 def scan_suspicious_message(request: MessageScanRequest):
