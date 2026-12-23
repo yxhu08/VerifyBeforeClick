@@ -20,10 +20,10 @@ import {
   URL_SAMPLES,
 } from '../data/platformData';
 import type { CheckerTab, DemoCheckResult, DemoRiskLevel } from '../types/checker';
+import { API_BASE_URL } from '../config/api';
 import { validateUrlInput } from '../utils/demoAnalyzer';
 import { HeroVisual } from './HeroVisual';
 
-const API_BASE_URL = 'http://127.0.0.1:8000';
 const POLL_INTERVAL_MS = 2000;
 const MAX_POLL_ATTEMPTS = 20;
 const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024;
